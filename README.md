@@ -112,7 +112,7 @@ python scripts/mechanistic_hypothesis_elm.py
 python scripts/time_pipeline_e2e.py
 ```
 
-## Known limitations (stated plainly, not glossed over)
+## Known limitations
 
 - GO/localization/pathway-enrichment annotation depends on existing UniProt
   and pathway-database records; this is not yet a from-sequence predictor
