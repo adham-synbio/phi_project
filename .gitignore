@@ -1,0 +1,29 @@
+# Large data files -- fetched via data/download_data.sh, not tracked in git
+data/curated/human_virus_pairs_train.tsv
+data/curated/human_virus_pairs_test.tsv
+data/curated/human_virus_pairs.tsv
+embeddings/*.h5
+embeddings/*.hdf5
+
+# LoRA family -- underperformed the frozen-embedding MIL+GO model
+# (0.6375 vs 0.7266 AUROC, honestly evaluated); not part of this repo
+checkpoints/lora_calib.pt
+checkpoints/lora_full_35m_go*.pt
+
+# General large/binary/generated file types
+*.npy
+*.npz
+*.pkl
+outputs/
+logs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+*.egg-info/
+
+# OS cruft
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+esm2_model: "facebook/esm2_t33_650M_UR50D"
+esm2_max_length: 512
+embed_batch_size: 8
+use_fp16: true
+
+mlp_hidden_dim: 256
+num_epochs: 40
+learning_rate: 0.001
+train_batch_size: 256
+
+gordon_2020_pmid: "32353859"
+cluster_min_seq_id: 0.3
+cluster_test_fraction: 0.2
+recall_at_k: [10, 50, 100]
+
+max_chunks: 8
+attn_proj_dim: 256
+attn_num_heads: 4
+attn_mlp_hidden: 128
+
+finetune_train_subsample: 1000
+finetune_test_subsample: 500
+finetune_grad_accum_steps: 2
+finetune_epochs: 30
+finetune_eval_every_epochs: 5

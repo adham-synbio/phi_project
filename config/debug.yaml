@@ -1,0 +1,18 @@
+# config/debug.yaml — fast iteration on Colab
+# Small model, small data, just to confirm each rule's logic is correct
+# before handing the full run to Lambda.
+
+esm2_model: "facebook/esm2_t12_35M_UR50D"   # small variant, CPU-friendly
+subsample_pairs: 500                         # cap dataset size for fast runs
+gordon_2020_pmid: "32353859"                 # verify against actual IntAct data
+cluster_min_seq_id: 0.3                      # mmseqs2 sequence identity threshold
+cluster_test_fraction: 0.2                   # fraction of pathogen clusters held out
+esm2_max_length: 512                         # truncation length -- see script docstring re: polyproteins
+embed_batch_size: 32                         # GPU-sized; drop back toward 8 if you hit CPU-only again
+mlp_hidden_dim: 256
+num_epochs: 40
+learning_rate: 0.001
+train_batch_size: 256
+recall_at_k: [10, 50, 100]
+polyprotein_chunk_max_length: 1024           # larger than esm2_max_length, since chain segments still run long (nsp3 ~1945 aa)
+long_polyprotein_accessions: ["P0DTD1"]      # SARS-CoV-2 ORF1ab; extend as other long polyproteins are identified

@@ -1,0 +1,44 @@
+# config/full_lora35_go.yaml
+#
+# Same as full_lora35.yaml (LoRA on the full dataset, ESM-2 35M) plus GO-term
+# feature concatenation on the classifier head -- GO alone was the best
+# single feature on frozen embeddings (0.727 AUROC vs 0.691 baseline MIL),
+# so this tests whether it also helps once the encoder itself is being
+# fine-tuned, not just a frozen-embedding classifier.
+#
+# Usage:
+#   python scripts/finetune_lora_go.py \
+#       data/curated/human_virus_pairs_train.tsv \
+#       data/curated/human_virus_pairs_test.tsv \
+#       config/full_lora35_go.yaml \
+#       checkpoints/lora_full_35m_go.pt \
+#       results/benchmarks/lora_full_35m_go_report.json
+#
+# To run the no-GO comparison with everything else identical, use
+# config/full_lora35.yaml with scripts/finetune_lora.py instead -- keeps
+# GO as the one isolated variable, same discipline as the MIL ablations.
+
+esm2_model: "facebook/esm2_t12_35M_UR50D"
+finetune_max_length: 512
+
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: ["query", "key", "value"]
+
+finetune_micro_batch_size: 16
+finetune_grad_accum_steps: 2
+finetune_lr: 0.0002
+
+finetune_train_subsample: null
+finetune_test_subsample: null
+
+finetune_grad_checkpointing: false
+finetune_eval_every_epochs: 1
+finetune_early_stop_patience: 3
+finetune_epochs: 15
+finetune_save_every_updates: 100
+
+# GO-specific settings
+finetune_use_go: true
+finetune_go_features_path: "results/annotation/human_go_features.tsv"

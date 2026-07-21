@@ -1,0 +1,22 @@
+name: ppi_project
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pandas
+  - numpy
+  - scikit-learn
+  - pyyaml
+  - h5py
+  - requests
+  - pip:
+      - torch
+      - transformers
+      - peft
+      - accelerate
+      - gseapy
+      - snakemake
+      - indra   # only needed for scripts/fetch_virhostnet.py; skip if not re-curating raw data
